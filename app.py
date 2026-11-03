@@ -1799,9 +1799,9 @@ if ((st.session_state.role == "buyer") or
                 key=f"disc_{idx}", 
                 label_visibility="collapsed"
             )
-            valid_discount = 0.0 if discount > 20 else discount
-            if discount > 20:
-                st.warning(f"⚠ Max 20% discount allowed for '{prod}'. Ignoring discount.")
+            valid_discount = 0.0 if discount > 50 else discount
+            if discount > 50:
+                st.warning(f"⚠ Max 50% discount allowed for '{prod}'. Ignoring discount.")
             if valid_discount > 0:
                 checkDiscount = True
             basePrice += edited_price * qty
@@ -1975,13 +1975,13 @@ if ((st.session_state.role == "buyer") or
                     st.session_state.overall_discount = approved_overall_discount
                 st.markdown(f"📉 **Overall Discount Amount:** {total_sum * (approved_overall_discount/100):.2f} EGP ({approved_overall_discount:.1f}%)")
             else:
-                st.warning("💡 Try clicking 'Request AI Approval' for discounts over 15%!")
+                st.warning("💡 Try clicking 'Request AI Approval' for discounts over 50%!")
         else:
             if overall_discount > 0:
                 final_total = total_sum * (1 - overall_discount / 100)
                 st.markdown(f"📉 **Overall Discount Amount:** {total_sum * (overall_discount/100):.2f} EGP ({overall_discount:.1f}%)")
         
-        if overall_discount > 0 and overall_discount <= 15.0:
+        if overall_discount > 0 and overall_discount <= 50.0:
             st.markdown(f"🧾 **Final Total:** {final_total:.2f} EGP")
         elif 'approved_overall_discount' in locals():
             st.markdown(f"🧾 **Final Total:** {final_total:.2f} EGP")
